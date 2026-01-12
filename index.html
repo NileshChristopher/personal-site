@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nilesh Christopher - AI Reporter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            background: #FAF9F6;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        /* Main Site Styles */
+        .main-site {
+            display: block;
+        }
+
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 80px 24px;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .photo {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .header-text h1 {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 32px;
+            font-weight: normal;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+        }
+
+        .header-text .subtitle {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-style: italic;
+            font-size: 18px;
+            color: #666;
+        }
+
+        /* Divider */
+        .divider {
+            height: 1px;
+            background: #e0e0e0;
+            margin: 32px 0;
+        }
+
+        /* Bio */
+        .bio {
+            font-size: 17px;
+            color: #333;
+            margin-bottom: 48px;
+        }
+
+        .bio a {
+            color: #8B5A2B;
+            text-decoration: none;
+        }
+
+        .bio a:hover {
+            text-decoration: underline;
+        }
+
+        /* Selected Work */
+        .section-title {
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #666;
+            margin-bottom: 32px;
+        }
+
+        .chapter {
+            margin-bottom: 40px;
+        }
+
+        .chapter-title {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 20px;
+            font-weight: normal;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+        }
+
+        .story {
+            margin-bottom: 24px;
+        }
+
+        .story-headline {
+            font-size: 16px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .story-headline a {
+            color: #333;
+            text-decoration: none;
+        }
+
+        .story-headline a:hover {
+            color: #8B5A2B;
+            text-decoration: underline;
+        }
+
+        .story-dek {
+            font-size: 15px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+
+        .story-pub {
+            font-size: 13px;
+            color: #999;
+            font-style: italic;
+        }
+
+        /* Contact */
+        .contact {
+            margin-top: 56px;
+            padding-top: 32px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .contact-item {
+            margin-bottom: 16px;
+        }
+
+        .contact-label {
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: #999;
+            margin-bottom: 4px;
+        }
+
+        .contact-value {
+            font-size: 16px;
+            color: #333;
+        }
+
+        .contact-value a {
+            color: #8B5A2B;
+            text-decoration: none;
+        }
+
+        .contact-value a:hover {
+            text-decoration: underline;
+        }
+
+        .source-note {
+            font-size: 14px;
+            color: #666;
+            margin-top: 24px;
+            font-style: italic;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 64px;
+            text-align: center;
+        }
+
+        .easter-egg-trigger {
+            font-size: 14px;
+            color: #999;
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .easter-egg-trigger:hover {
+            color: #8B5A2B;
+        }
+
+        /* Terminal View Styles */
+        .terminal-view {
+            display: none;
+            background: #1a1a1a;
+            min-height: 100vh;
+            padding: 40px 24px;
+            font-family: 'JetBrains Mono', monospace;
+            color: #e0e0e0;
+        }
+
+        .terminal-view.active {
+            display: block;
+        }
+
+        .main-site.hidden {
+            display: none;
+        }
+
+        .terminal-container {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .welcome-box {
+            border: 1px solid #E87B35;
+            border-radius: 4px;
+            padding: 20px 24px;
+            margin-bottom: 32px;
+        }
+
+        .welcome-title {
+            color: #E87B35;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .welcome-title .sparkle {
+            color: #E87B35;
+        }
+
+        .welcome-help {
+            font-size: 14px;
+            color: #888;
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+
+        .welcome-cwd {
+            font-size: 14px;
+            color: #888;
+        }
+
+        .terminal-section {
+            margin-bottom: 28px;
+        }
+
+        .terminal-command {
+            color: #e0e0e0;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .terminal-command .prompt {
+            color: #888;
+        }
+
+        .terminal-output {
+            border-left: 2px solid #444;
+            padding-left: 16px;
+            margin-left: 8px;
+        }
+
+        .terminal-output-header {
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 12px;
+        }
+
+        .terminal-output p {
+            font-size: 14px;
+            color: #ccc;
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .terminal-output h3 {
+            font-size: 14px;
+            color: #E87B35;
+            margin-top: 16px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .terminal-output ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .terminal-output li {
+            font-size: 14px;
+            color: #ccc;
+            margin-bottom: 6px;
+            padding-left: 16px;
+            position: relative;
+        }
+
+        .terminal-output li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #888;
+        }
+
+        .terminal-output a {
+            color: #E87B35;
+            text-decoration: none;
+        }
+
+        .terminal-output a:hover {
+            text-decoration: underline;
+        }
+
+        .terminal-output .success {
+            color: #4CAF50;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 48px;
+        }
+
+        .back-link a {
+            color: #888;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .back-link a:hover {
+            color: #E87B35;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 48px 20px;
+            }
+
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .header-text h1 {
+                font-size: 28px;
+            }
+
+            .photo {
+                width: 80px;
+                height: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Site -->
+    <div class="main-site" id="mainSite">
+        <div class="container">
+            <!-- Header -->
+            <div class="header">
+                <img src="photo.jpg" alt="Nilesh Christopher" class="photo">
+                <div class="header-text">
+                    <h1>Nilesh Christopher</h1>
+                    <p class="subtitle">AI reporter, Los Angeles Times</p>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Bio -->
+            <p class="bio">
+                I'm an engineer-turned-journalist covering AI's impact on society at the <em>Los Angeles Times</em>. Over the past decade, I've reported on technology from South Asia to Silicon Valley—my work on deepfakes has been cited in Congressional testimonies. Before joining the <em>Times</em>, I was the South Asia correspondent for <em>Rest of World</em>. In 2024, I was a <a href="https://nieman.harvard.edu/the-nieman-foundation-announces-named-fellowships-for-the-class-of-2025/" target="_blank">Nieman Fellow</a> at Harvard. My reporting has also appeared in <em>WIRED</em>, <em>The Atlantic</em>, and the <em>BBC</em>.
+            </p>
+
+            <!-- Selected Work -->
+            <div class="section-title">Selected Work</div>
+
+            <!-- AI & Power -->
+            <div class="chapter">
+                <h2 class="chapter-title">AI & Power</h2>
+
+                <div class="story">
+                    <p class="story-headline">
+                        <a href="https://www.latimes.com/business/story/2025-12-19/they-graduated-from-stanford-due-to-ai-they-cant-find-job" target="_blank">They graduated from Stanford. Due to AI, they can't find a job</a>
+                    </p>
+                    <p class="story-dek">A Stanford CS degree was a golden ticket. AI has devalued it to bronze, and entry-level hiring has dropped 20%.</p>
+                    <p class="story-pub">Los Angeles Times</p>
+                </div>
+
+                <div class="story">
+                    <p class="story-headline">
+                        <a href="https://www.technologyreview.com/2025/10/01/1124621/openai-india-caste-bias/" target="_blank">OpenAI is huge in India. Its models are steeped in caste bias.</a>
+                    </p>
+                    <p class="story-dek">ChatGPT changed a Dalit scholar's surname to a high-caste name. Testing revealed the bias has gotten worse over time.</p>
+                    <p class="story-pub">MIT Technology Review</p>
+                </div>
+
+                <div class="story">
+                    <p class="story-headline">
+                        <a href="https://www.latimes.com/business/story/2025-12-30/southern-california-has-unlikely-ai-mecca-very-industrial-vernon" target="_blank">Southern California has an unlikely AI mecca: the very industrial Vernon</a>
+                    </p>
+                    <p class="story-dek">A tiny industrial town with 200 residents is drawing more power than a small city to fuel AI's appetite for compute.</p>
+                    <p class="story-pub">Los Angeles Times</p>
+                </div>
+            </div>
+
+            <!-- South Asia -->
+            <div class="chapter">
+                <h2 class="chapter-title">South Asia</h2>
+
+                <div class="story">
+                    <p class="story-headline">
+                        <a href="https://www.theatlantic.com/technology/archive/2024/06/india-election-deepfakes-generative-ai/678597/" target="_blank">India Just Endured the World's First AI Election</a>
+                    </p>
+                    <p class="story-dek">640 million ballots, synthetic media everywhere, and a preview of what's coming for democracies worldwide.</p>
+                    <p class="story-pub">The Atlantic</p>
+                </div>
+
+                <div class="story">
+                    <p class="story-headline">
+                        <a href="https://restofworld.org/2023/foxconn-india-iphone-factory/" target="_blank">Inside Foxconn's struggle to make iPhones in India</a>
+                    </p>
+                    <p class="story-dek">Culture clashes between Chinese engineers and Indian workers reveal the friction behind Apple's supply chain shift.</p>
+                    <p class="story-pub">Rest of World</p>
+                </div>
+
+                <div class="story">
+                    <p class="story-headline">
+                        <a href="https://www.wired.com/story/tiktok-india-hate-speech-caste/" target="_blank">TikTok is fuelling India's deadly hate speech epidemic</a>
+                    </p>
+                    <p class="story-dek">Caste-based violence linked to viral TikTok videos led to at least ten deaths. The platform changed its rules after this exposé.</p>
+                    <p class="story-pub">WIRED</p>
+                </div>
+            </div>
+
+            <!-- Contact -->
+            <div class="contact">
+                <div class="section-title">Contact</div>
+
+                <div class="contact-item">
+                    <p class="contact-label">Email</p>
+                    <p class="contact-value"><a href="mailto:nileshchristopher.work@gmail.com">nileshchristopher.work@gmail.com</a></p>
+                </div>
+
+                <div class="contact-item">
+                    <p class="contact-label">Signal</p>
+                    <p class="contact-value">nileshchristopher.09</p>
+                </div>
+
+                <p class="source-note">I protect my sources. If you have a tip, reach out securely.</p>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer">
+                <a class="easter-egg-trigger" onclick="showTerminal()">Built with Claude Code →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terminal View -->
+    <div class="terminal-view" id="terminalView">
+        <div class="terminal-container">
+            <!-- Welcome Box -->
+            <div class="welcome-box">
+                <p class="welcome-title"><span class="sparkle">✳</span> Welcome to Nilesh Christopher!</p>
+                <p class="welcome-help">/about for bio, /work for selected pieces</p>
+                <p class="welcome-cwd">cwd: ~/journalism</p>
+            </div>
+
+            <!-- About -->
+            <div class="terminal-section">
+                <p class="terminal-command"><span class="prompt">></span> Read(about.md)</p>
+                <div class="terminal-output">
+                    <p class="terminal-output-header">┌ Read 4 lines</p>
+                    <p>Engineer-turned-journalist. AI reporter at the LA Times.</p>
+                    <p>Nearly a decade covering tech's impact on society—from platforms in South Asia to AI in Silicon Valley.</p>
+                    <p>2024 Nieman Fellow at Harvard. Work cited in Congressional testimony.</p>
+                </div>
+            </div>
+
+            <!-- Selected Work -->
+            <div class="terminal-section">
+                <p class="terminal-command"><span class="prompt">></span> Read(selected-work.md)</p>
+                <div class="terminal-output">
+                    <p class="terminal-output-header">┌ Read 12 lines</p>
+
+                    <h3>## AI & Power</h3>
+                    <ul>
+                        <li><a href="https://www.latimes.com/business/story/2025-12-19/they-graduated-from-stanford-due-to-ai-they-cant-find-job" target="_blank">They graduated from Stanford. Due to AI, they can't find a job</a></li>
+                        <li><a href="https://www.technologyreview.com/2025/10/01/1124621/openai-india-caste-bias/" target="_blank">OpenAI is huge in India. Its models are steeped in caste bias.</a></li>
+                        <li><a href="https://www.latimes.com/business/story/2025-12-30/southern-california-has-unlikely-ai-mecca-very-industrial-vernon" target="_blank">Southern California has an unlikely AI mecca: the very industrial Vernon</a></li>
+                    </ul>
+
+                    <h3>## South Asia</h3>
+                    <ul>
+                        <li><a href="https://www.theatlantic.com/technology/archive/2024/06/india-election-deepfakes-generative-ai/678597/" target="_blank">India Just Endured the World's First AI Election</a></li>
+                        <li><a href="https://restofworld.org/2023/foxconn-india-iphone-factory/" target="_blank">Inside Foxconn's struggle to make iPhones in India</a></li>
+                        <li><a href="https://www.wired.com/story/tiktok-india-hate-speech-caste/" target="_blank">TikTok is fuelling India's deadly hate speech epidemic</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Contact -->
+            <div class="terminal-section">
+                <p class="terminal-command"><span class="prompt">></span> contact --secure</p>
+                <div class="terminal-output">
+                    <p>Email: <a href="mailto:nileshchristopher.work@gmail.com">nileshchristopher.work@gmail.com</a></p>
+                    <p>Signal: nileshchristopher.09</p>
+                    <p class="success">✓ Sources protected</p>
+                </div>
+            </div>
+
+            <!-- Back Link -->
+            <div class="back-link">
+                <a onclick="showMain()">← Back to main site</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTerminal() {
+            document.getElementById('mainSite').classList.add('hidden');
+            document.getElementById('terminalView').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function showMain() {
+            document.getElementById('mainSite').classList.remove('hidden');
+            document.getElementById('terminalView').classList.remove('active');
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
